@@ -40,3 +40,8 @@ Publish 3 new Polish blog posts from `_source/seo/blog-calendar.md` (800–1,200
 - Every indexable page ends with the "Zespół redakcyjny: jak tworzymy te narzędzia" box (`common.editorial_html`); posts show their own date. Author/publisher = the site Organization. Never add an invented person.
 - New `ARTICLE_MAP` blocks go ABOVE the `PAGES = [` line in build/build.py (a post #31 block placed after rendering had no effect until 2026-11-25). The build prints "weak inbound (<2)" pages.
 - robots.txt names Googlebot, Bingbot and AI crawlers; `/llms.txt` is generated. Titles <= 60, descriptions <= 160.
+
+## GSC query pass (2026-12-07) — build/seo1207.py
+- GSC 28 days (to 5 Dec): 0 clicks, 36 impressions, avg pos 64.2; queries: "numer ksef w przelewie" 24 (pos 85.4, page /blog/jak-wpisac-numer-ksef-w-tytule-przelewu/), "numer ksef przykład" 1 (pos 2), "numer ksef co to" 1, "kod qr ksef" 1. Indexing (12/4/26): 8 indexed, 41 "Discovered – currently not indexed" (almost all blog posts, /blog/, legal pages, /przelew-z-faktury-xml-ksef/). Sitemap Success, 50 discovered.
+- Changes: post #1 title "Numer KSeF w przelewie: jak wpisać go w tytule? Wzory 2027" + "w skrócie" section + 4 FAQ (FAQPage). Topical link blocks (div.hub cards, excluded from the word-count tests) from the indexed pages (home, MPP, IZ, bulk, QR, XML, JDG, gdzie-znalezc, post #1) to the not-indexed posts. Related articles per page 3 -> 6 (common.related_articles).
+- No new pages (only 4 queries). Keep the word caps in mind: tools 1000-1250 words, posts 900-1200 (qa/test-site.js); link blocks must stay inside .hub.

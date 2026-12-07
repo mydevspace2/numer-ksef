@@ -178,7 +178,7 @@ def related(path):
 def related_articles(path):
     order = ARTICLE_MAP.get(path) or [u for (u, _t, _d) in ARTICLES]
     by = {u: (u, t, d) for (u, t, d) in ARTICLES}
-    items = [by[u] for u in order if u in by and u != path][:3]
+    items = [by[u] for u in order if u in by and u != path][:6]  # 6 od 07.12.2026 (więcej linków wewnętrznych do wpisów z kolejki indeksowania)
     if not items:
         return ""
     cards = "".join('<a href="%s"><strong>%s</strong><span>%s</span></a>' % (u, e(t), e(d)) for (u, t, d) in items)

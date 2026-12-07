@@ -181,6 +181,7 @@ common.ARTICLE_MAP[_DZ] = [_K35] + [x for x in common.ARTICLE_MAP.get(_DZ, []) i
 common.ARTICLE_MAP[_NIP] = [_K35] + [x for x in common.ARTICLE_MAP.get(_NIP, []) if x != _K35][:2]
 common.ARTICLE_MAP["/"] = [_K35] + [x for x in common.ARTICLE_MAP.get("/", []) if x != _K35][:2]
 
+import seo1207  # GSC 07.12.2026: tytuł wpisu o numerze KSeF w przelewie + bloki linków do poradników (indeksowanie)
 # >>> NOWE bloki ARTICLE_MAP dodawaj POWYŻEJ tej linii: poniżej strony są już renderowane i zapisywane. <<<
 PAGES = [
     ("/", HOME), ("/przelew-mpp-numer-ksef/", MPP), ("/identyfikator-zbiorczy-ksef/", IZ),

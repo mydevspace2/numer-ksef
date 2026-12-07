@@ -14,7 +14,7 @@
 
 ## Poradniki
 
-- [Jak wpisać numer KSeF w tytule przelewu? Wzory na 2027](https://numerksef.dpdns.org/blog/jak-wpisac-numer-ksef-w-tytule-przelewu/): Jak wpisać numer KSeF w tytule przelewu od 1 stycznia 2027 r.: jedna faktura, kilka faktur, identyfikator zbiorczy i MPP. Wzory, limit 140 znaków, błędy.
+- [Numer KSeF w przelewie: jak wpisać go w tytule? Wzory 2027](https://numerksef.dpdns.org/blog/jak-wpisac-numer-ksef-w-tytule-przelewu/): Numer KSeF w przelewie od 1 stycznia 2027 r.: jak wpisać go w tytule przelewu przy jednej i kilku fakturach, z identyfikatorem zbiorczym i w MPP. Wzory.
 - [Gdzie znaleźć numer KSeF faktury? 6 miejsc](https://numerksef.dpdns.org/blog/gdzie-znalezc-numer-ksef-faktury/): Gdzie znaleźć numer KSeF faktury: Aplikacja Podatnika, program księgowy, UPO, nazwa pliku XML, kod QR na PDF. Dlaczego nie ma go w XML i jak go sprawdzić.
 - [Identyfikator zbiorczy KSeF – co to jest i kiedy go użyć](https://numerksef.dpdns.org/blog/identyfikator-zbiorczy-ksef-co-to-jest/): Identyfikator zbiorczy KSeF: co to jest, jak wygląda, limity 500/50/132, jak go użyć w zwykłym przelewie i w MPP oraz kiedy lepiej podać kilka numerów KSeF.
 - [Jak wygląda numer KSeF? Przykład i budowa numeru](https://numerksef.dpdns.org/blog/jak-wyglada-numer-ksef-przyklad/): Jak wygląda numer KSeF: oficjalny przykład MF, wzór 35 znaków, gdzie go zobaczysz na PDF, w UPO i w nazwie pliku oraz czym różni się od podobnych numerów.
