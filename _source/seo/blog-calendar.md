@@ -44,3 +44,4 @@ Wspólne zasady treści: źródło MF na końcu, „stan prawny na …”, brak 
 | 33 ✅ 2026-11-26 | suma-kontrolna-crc8-numer-ksef | Suma kontrolna CRC-8 w numerze KSeF – jak działa | suma kontrolna numer ksef | / |
 | 34 ✅ 2026-11-27 | nip-w-numerze-ksef-jak-sprawdzic | NIP w numerze KSeF – jak sprawdzić jego poprawność | nip w numerze ksef | / |
 | 35 ✅ 2026-11-28 | kto-nadaje-numer-ksef | Kto nadaje numer KSeF i kiedy powstaje | numer ksef kto nadaje | / |
+| 36 ✅ 2026-12-08 | mala-litera-o-zamiast-zera-numer-ksef | Mała litera lub O zamiast 0 w numerze KSeF – błąd? | numer ksef wielkie litery o zamiast 0 | / |

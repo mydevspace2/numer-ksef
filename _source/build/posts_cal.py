@@ -2726,3 +2726,74 @@ C35 = dict(
 )
 
 CAL_POSTS = CAL_POSTS + [C35]
+
+C36 = dict(
+    slug="mala-litera-o-zamiast-zera-numer-ksef",
+    title="Mała litera lub O zamiast 0 w numerze KSeF – błąd?",
+    desc="Numer KSeF ma część techniczną w zapisie szesnastkowym: cyfry 0–9 i wielkie litery A–F. Sprawdź, co zrobić z małymi literami oraz literą O zamiast zera.",
+    h1="Mała litera albo O zamiast zera w numerze KSeF – czy to błąd?",
+    intro="Przy przepisywaniu numeru KSeF łatwo pomylić zero z literą O albo wpisać małe litery. Sprawdź, co z tego jest błędem.",
+    lead_tool=("/", "walidator numeru KSeF"),
+    date=("2026-12-08", "8 grudnia 2026"),
+    content="""
+<h2 id="odpowiedz">Krótka odpowiedź</h2>
+<p>Według dokumentacji MF część techniczna numeru KSeF składa się z 12 znaków w zapisie szesnastkowym: cyfry 0–9 oraz litery A–F, wielkie litery. Suma kontrolna to także dwa znaki szesnastkowe, zapisane wielkimi literami. Litera O, I czy L nie należą do tego alfabetu, więc numer z taką literą jest błędny. Szybko sprawdzisz to w <a href="/">walidatorze numeru KSeF</a>.</p>
+<h2 id="alfabet">Jakich znaków wolno używać</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Część numeru</th><th scope="col">Dozwolone znaki</th><th scope="col">Przykład</th></tr></thead>
+<tbody>
+<tr><td>NIP (10 znaków)</td><td>tylko cyfry 0–9</td><td>5265877635</td></tr>
+<tr><td>Data (8 znaków)</td><td>tylko cyfry 0–9</td><td>20250826</td></tr>
+<tr><td>Część techniczna (12 znaków)</td><td>0–9 i A–F, wielkie litery</td><td>0100001AF629</td></tr>
+<tr><td>Suma kontrolna (2 znaki)</td><td>0–9 i A–F, wielkie litery</td><td>AF</td></tr>
+</tbody></table></div>
+<p>Całość ma 35 znaków wraz z trzema myślnikami. Budowę opisujemy dokładniej w artykule <a href="/blog/z-czego-sklada-sie-numer-ksef/">z czego składa się numer KSeF</a>.</p>
+<h2 id="zero-o">Zero a litera O</h2>
+<p>W wielu czcionkach zero i litera O wyglądają podobnie. W numerze KSeF liczy się jednak kod znaku, a nie wygląd. Litera O nie jest cyfrą szesnastkową, więc w NIP, w dacie i w części technicznej w tym miejscu powinno stać zero. Błąd tego typu wykryje walidator, ponieważ w danych powstaje znak spoza dozwolonego zbioru, a suma kontrolna przestaje się zgadzać.</p>
+<h2 id="przyklad">Przykład z obliczeniem sumy kontrolnej</h2>
+<p>Weźmy poprawny numer 5265877635-20250826-0100001AF629-AF. Suma CRC-8 liczona z pierwszych 32 znaków (z myślnikami) daje AF. Zobaczmy, co się stanie po typowych pomyłkach:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Zapis</th><th scope="col">Zmiana</th><th scope="col">CRC-8 z pierwszych 32 znaków</th><th scope="col">Wynik</th></tr></thead>
+<tbody>
+<tr><td>5265877635-20250826-0100001AF629-AF</td><td>brak</td><td>AF</td><td>poprawny</td></tr>
+<tr><td>5265877635-20250826-01000O1AF629-AF</td><td>zero zastąpione literą O</td><td>61</td><td>błędny (format i suma)</td></tr>
+<tr><td>5265877635-20250826-0100001af629-AF</td><td>małe litery w części technicznej</td><td>05</td><td>inny zapis niż wzorzec</td></tr>
+</tbody></table></div>
+<p>Wartości obliczyliśmy według algorytmu z dokumentacji: wielomian 0x07, wartość początkowa 0x00. Więcej o samym algorytmie piszemy w artykule <a href="/blog/suma-kontrolna-crc8-numer-ksef/">suma kontrolna CRC-8 w numerze KSeF</a>.</p>
+<h2 id="male-litery">Małe litery – błąd czy tylko inny zapis</h2>
+<p>Dokumentacja wskazuje wielkie litery jako format numeru. Przykład z małymi literami ma inne kody znaków, więc jego suma CRC-8 wychodzi inna (w tabeli: 05 zamiast AF). Dlatego do przelewu i do rejestrów przenoś numer dokładnie w takiej postaci, w jakiej pokazuje go aplikacja albo program księgowy. Nasz <a href="/">walidator</a> przed sprawdzeniem zamienia małe litery na wielkie, usuwa spacje i zamienia długie myślniki na zwykłe, a następnie informuje, co poprawił. Jest to wygoda narzędzia, a nie reguła przepisów, więc nie zakładaj, że bank albo odbiorca zrobi to samo.</p>
+<h2 id="inne-pomylki">Inne częste pomyłki przy przepisywaniu</h2>
+<ul>
+<li><strong>Spacja na końcu lub na początku.</strong> Często pojawia się przy kopiowaniu z PDF lub z wiadomości e-mail.</li>
+<li><strong>Długi myślnik zamiast zwykłego.</strong> Edytory tekstu potrafią zamienić „-” na „–”.</li>
+<li><strong>Pominięty myślnik albo cyfra.</strong> Numer ma wtedy mniej niż 35 znaków, co opisujemy w artykule <a href="/blog/numer-ksef-ile-znakow/">numer KSeF – ile znaków</a>.</li>
+<li><strong>Zamienione sąsiednie znaki.</strong> Zmienia sumę kontrolną, więc walidator to wykryje.</li>
+<li><strong>Litera B zamiast cyfry 8.</strong> Obie są dozwolone w części technicznej, więc taki błąd wychwyci wyłącznie suma kontrolna.</li>
+</ul>
+<h2 id="jak-uniknac">Jak ograniczyć ryzyko pomyłki</h2>
+<ol class="steps">
+<li>Kopiuj numer z programu lub aplikacji zamiast przepisywać go z wydruku.</li>
+<li>Wklej go do <a href="/">walidatora numeru KSeF</a> i sprawdź komunikat.</li>
+<li>Gdy walidator zgłasza błąd, porównaj numer znak po znaku z oryginałem i zwróć uwagę na zero oraz literę O.</li>
+<li>Przy wielu fakturach użyj <a href="/sprawdz-wiele-numerow-ksef/">sprawdzania wielu numerów</a>, aby wyłapać błędy w jednym przebiegu.</li>
+<li>Gotowy tytuł przelewu przygotuje <a href="/">generator tytułu przelewu</a>.</li>
+</ol>
+<h2 id="ograniczenia">Czego walidator nie potwierdza</h2>
+<p>Poprawny wynik oznacza, że zapis numeru ma właściwy format, NIP ma prawidłową cyfrę kontrolną, data jest możliwa, a suma CRC-8 się zgadza. Nie oznacza, że faktura o takim numerze istnieje w KSeF ani że należy do konkretnego kontrahenta. Narzędzie działa lokalnie w przeglądarce i nie łączy się z systemem MF. Przyczyny błędów w przelewach omawiamy w artykule <a href="/blog/numer-ksef-blad-w-przelewie/">błąd numeru KSeF w przelewie</a>, a wykrywanie literówek w artykule <a href="/blog/blad-przepisania-numeru-ksef/">błąd przy przepisaniu numeru KSeF</a>.</p>
+<h2 id="praktyka">Wskazówka dla księgowych</h2>
+<p>W arkuszu ustaw dla kolumny z numerem KSeF czcionkę o wyraźnie różnych znakach zero i O, na przykład czcionkę o stałej szerokości z przekreślonym zerem. To wskazówka organizacyjna, a nie wymóg przepisów, ale ułatwia kontrolę wzrokową. Jeśli numery trafiają do pliku CSV, nie otwieraj go w programie, który zmienia wielkość liter lub usuwa zera wiodące w innych kolumnach, i przed importem sprawdź listę narzędziem.</p>
+<h2 id="zrodla-info">Źródła i stan prawny</h2>
+<p>Opis formatu pochodzi z dokumentacji CIRFMF dla KSeF 2.0 oraz ze strony MF o numerze KSeF i zbiorczym identyfikatorze. Treść ma charakter informacyjny i nie stanowi doradztwa podatkowego. Sprawdź aktualne wymagania w oficjalnych źródłach.</p>
+<h2 id="podsumowanie">Podsumowanie</h2>
+<p>W numerze KSeF część techniczna i suma kontrolna używają tylko znaków 0–9 oraz A–F, zapisanych wielkimi literami. Litera O zamiast zera to błąd, a małe litery zmieniają zapis i sumę kontrolną. Zawsze sprawdź numer w <a href="/">walidatorze numeru KSeF</a>, a listy w narzędziu do <a href="/sprawdz-wiele-numerow-ksef/">sprawdzania wielu numerów</a>.</p>
+""",
+    faq=[
+        ("Czy litera O może być w numerze KSeF?", "Nie. W części technicznej i w sumie kontrolnej dozwolone są tylko cyfry 0–9 i litery A–F. Zamiast litery O powinno stać zero."),
+        ("Czy numer KSeF można zapisać małymi literami?", "Dokumentacja podaje wielkie litery. Zapis z małymi literami ma inne kody znaków i inną sumę CRC-8, więc kopiuj numer w postaci z aplikacji."),
+        ("Czy walidator poprawia małe litery?", "Tak. Zamienia małe litery na wielkie, usuwa spacje i zamienia długie myślniki na zwykłe, po czym informuje o poprawkach."),
+        ("Jak odróżnić zero od litery O w numerze KSeF?", "Najpewniej kopiując numer zamiast go przepisywać. Jeśli musisz przepisać, wklej wynik do walidatora, który wykryje znak spoza dozwolonego zbioru."),
+    ],
+    sources=[DOC_NUM, MF_NUM, MF_AP],
+)
+
+CAL_POSTS = CAL_POSTS + [C36]

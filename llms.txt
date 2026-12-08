@@ -52,6 +52,7 @@
 - [Suma kontrolna CRC-8 w numerze KSeF – jak działa](https://numerksef.dpdns.org/blog/suma-kontrolna-crc8-numer-ksef/): Ostatnie dwa znaki numeru KSeF to suma kontrolna CRC-8. Zobacz parametry algorytmu, przykład z obliczeniem i to, co wychwytuje literówki w numerze.
 - [NIP w numerze KSeF – jak sprawdzić jego poprawność](https://numerksef.dpdns.org/blog/nip-w-numerze-ksef-jak-sprawdzic/): Pierwsze 10 cyfr numeru KSeF to NIP sprzedawcy. Zobacz, jak sprawdzić jego cyfrę kontrolną wagami 6-5-7-2-3-4-5-6-7, na przykładach z obliczeniem.
 - [Kto nadaje numer KSeF i kiedy powstaje](https://numerksef.dpdns.org/blog/kto-nadaje-numer-ksef/): Numer KSeF nadaje system, nie sprzedawca ani program księgowy. Sprawdź, co jest w numerze, skąd kupujący go bierze i dlaczego data to data przyjęcia faktury.
+- [Mała litera lub O zamiast 0 w numerze KSeF – błąd?](https://numerksef.dpdns.org/blog/mala-litera-o-zamiast-zera-numer-ksef/): Numer KSeF ma część techniczną w zapisie szesnastkowym: cyfry 0–9 i wielkie litery A–F. Sprawdź, co zrobić z małymi literami oraz literą O zamiast zera.
 
 ## Serwis
 

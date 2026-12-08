@@ -181,6 +181,14 @@ common.ARTICLE_MAP[_DZ] = [_K35] + [x for x in common.ARTICLE_MAP.get(_DZ, []) i
 common.ARTICLE_MAP[_NIP] = [_K35] + [x for x in common.ARTICLE_MAP.get(_NIP, []) if x != _K35][:2]
 common.ARTICLE_MAP["/"] = [_K35] + [x for x in common.ARTICLE_MAP.get("/", []) if x != _K35][:2]
 
+# 2026-12-08: post #36
+_K36 = _B["mala-litera-o-zamiast-zera-numer-ksef"]
+_ILE = _B["numer-ksef-ile-znakow"]
+common.ARTICLE_MAP[_K36] = [_K31, _ILE, _K33]
+common.ARTICLE_MAP[_ILE] = [_K36] + [x for x in common.ARTICLE_MAP.get(_ILE, []) if x != _K36][:2]
+common.ARTICLE_MAP[_K31] = [_K36] + [x for x in common.ARTICLE_MAP.get(_K31, []) if x != _K36][:2]
+common.ARTICLE_MAP["/"] = [_K36] + [x for x in common.ARTICLE_MAP.get("/", []) if x != _K36][:2]
+
 import seo1207  # GSC 07.12.2026: tytuł wpisu o numerze KSeF w przelewie + bloki linków do poradników (indeksowanie)
 # >>> NOWE bloki ARTICLE_MAP dodawaj POWYŻEJ tej linii: poniżej strony są już renderowane i zapisywane. <<<
 PAGES = [
