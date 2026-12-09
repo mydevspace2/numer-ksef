@@ -2797,3 +2797,73 @@ C36 = dict(
 )
 
 CAL_POSTS = CAL_POSTS + [C36]
+
+C37 = dict(
+    slug="czy-numer-ksef-jest-unikalny",
+    title="Czy numer KSeF jest unikalny? Czy może się powtórzyć",
+    desc="Numer KSeF jest nadawany przez system i jest globalnie unikalny: ma 35 znaków i jednoznacznie wskazuje fakturę. Zobacz, z czego wynika ta unikalność.",
+    h1="Czy numer KSeF jest unikalny i czy może się powtórzyć?",
+    intro="Numer KSeF ma identyfikować jedną fakturę. Sprawdź, co o jego unikalności mówi dokumentacja MF i jak to wykorzystać w płatnościach.",
+    lead_tool=("/", "walidator numeru KSeF"),
+    date=("2026-12-09", "9 grudnia 2026"),
+    content="""
+<h2 id="odpowiedz">Krótka odpowiedź</h2>
+<p>Tak. Według dokumentacji MF numer KSeF to unikalny identyfikator faktury nadawany przez system, zawsze o długości 35 znaków, a do tego globalnie unikalny: jednoznacznie wskazuje każdą fakturę w KSeF. Wygenerować go samodzielnie nie można, bo nadaje go system. Poprawność zapisu sprawdzisz w <a href="/">walidatorze numeru KSeF</a>, a przelew przygotujesz w generatorze tytułu.</p>
+<h2 id="skad-unikalnosc">Skąd bierze się unikalność</h2>
+<p>Numer składa się z czterech części. Każda z nich ma swoją rolę, a razem tworzą zapis, który nie powinien wskazywać dwóch różnych faktur.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Część</th><th scope="col">Długość</th><th scope="col">Co zawiera</th></tr></thead>
+<tbody>
+<tr><td>NIP sprzedawcy</td><td>10 cyfr</td><td>wskazuje wystawcę faktury</td></tr>
+<tr><td>Data przyjęcia</td><td>8 cyfr (RRRRMMDD)</td><td>dzień przyjęcia faktury do dalszego przetwarzania</td></tr>
+<tr><td>Część techniczna</td><td>12 znaków 0–9 i A–F</td><td>wartość nadana przez system</td></tr>
+<tr><td>Suma kontrolna</td><td>2 znaki 0–9 i A–F</td><td>CRC-8 liczone z pierwszych 32 znaków</td></tr>
+</tbody></table></div>
+<p>Dwie faktury tego samego sprzedawcy, przyjęte tego samego dnia, różnią się częścią techniczną. To właśnie ją przydziela system, dlatego unikalności nie zapewnia ani sprzedawca, ani nabywca. Pełny opis budowy znajdziesz w artykule <a href="/blog/z-czego-sklada-sie-numer-ksef/">z czego składa się numer KSeF</a>.</p>
+<h2 id="przyklad">Przykład: co zmienia się w numerze</h2>
+<p>Weźmy numer z dokumentacji: 5265877635-20250826-0100001AF629-AF. Poniżej pokazujemy, jak zmiana jednego znaku wpływa na sumę kontrolną. Zmienione numery to ilustracja obliczona według algorytmu z dokumentacji (wielomian 0x07, wartość początkowa 0x00), a nie numery prawdziwych faktur.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Zapis (pierwsze 32 znaki)</th><th scope="col">Zmiana</th><th scope="col">CRC-8</th></tr></thead>
+<tbody>
+<tr><td>5265877635-20250826-0100001AF629</td><td>wzorzec z dokumentacji</td><td>AF</td></tr>
+<tr><td>5265877635-20250826-0100001AF62A</td><td>ostatni znak części technicznej 9 → A</td><td>C0</td></tr>
+<tr><td>5265877635-20250826-0100001AF62B</td><td>ostatni znak części technicznej 9 → B</td><td>C9</td></tr>
+<tr><td>5265877635-20250827-0100001AF629</td><td>data 26 → 27</td><td>4A</td></tr>
+</tbody></table></div>
+<p>Każda zmiana daje inną sumę, więc literówka zwykle ujawnia się podczas kontroli. Samą sumę nazywamy tu kontrolą formalną: wykrywa przypadkowy błąd w zapisie, ale nie potwierdza, że dana faktura istnieje. Więcej o algorytmie piszemy w artykule <a href="/blog/suma-kontrolna-crc8-numer-ksef/">suma kontrolna CRC-8 w numerze KSeF</a>.</p>
+<h2 id="unikalny-a-numer-faktury">Numer KSeF a numer faktury</h2>
+<p>Unikalność numeru KSeF nie oznacza, że zastępuje on numer nadany przez sprzedawcę w polu numeru faktury. To dwa różne identyfikatory. Numer faktury wystawca nadaje we własnym systemie, a numer KSeF przydziela system MF. Różnicę opisujemy w artykule <a href="/blog/czy-numer-ksef-to-numer-faktury/">czy numer KSeF to numer faktury</a>, a związek z NIP w artykule <a href="/blog/czy-numer-ksef-to-nip/">czy numer KSeF to NIP</a>.</p>
+<h2 id="po-co-w-praktyce">Po co ta unikalność w praktyce</h2>
+<ul>
+<li><strong>Płatności.</strong> Numer KSeF w tytule przelewu wskazuje konkretną fakturę, a nie tylko kontrahenta. Zasady omawiamy w artykule <a href="/blog/jak-wpisac-numer-ksef-w-tytule-przelewu/">jak wpisać numer KSeF w tytule przelewu</a>.</li>
+<li><strong>Uzgadnianie wyciągu.</strong> Jednoznaczny numer ułatwia dopasowanie wpłaty do faktury, co opisujemy w artykule <a href="/blog/uzgadnianie-wyciagu-bankowego-numery-ksef/">uzgadnianie wyciągu bankowego z numerami KSeF</a>.</li>
+<li><strong>Korekty.</strong> Faktura korygująca jest osobną fakturą, więc ma własny numer. Szczegóły w artykule <a href="/blog/numer-ksef-faktury-korygujacej/">numer KSeF faktury korygującej</a>.</li>
+<li><strong>Rejestry.</strong> Numer można zapisać obok faktury w księdze lub arkuszu, jak w artykule <a href="/blog/numer-ksef-w-kpir/">numer KSeF w KPiR</a>.</li>
+</ul>
+<h2 id="czego-nie-wynika">Czego z unikalności nie wynika</h2>
+<p>Dokumentacja mówi, że numer jest unikalny i identyfikuje fakturę. Nie wynika z niej, że poprawny zapis jest dowodem istnienia faktury w systemie. Nasz walidator działa lokalnie w przeglądarce, sprawdza długość, znaki, NIP, datę i sumę CRC-8, ale nie łączy się z KSeF. Dlatego przed płatnością porównaj numer z tym, który widzisz w aplikacji lub programie księgowym, i nie przepisuj go z pamięci.</p>
+<h2 id="jak-sprawdzic">Jak sprawdzić numer krok po kroku</h2>
+<ol class="steps">
+<li>Skopiuj numer z faktury w aplikacji lub programie, zamiast go przepisywać.</li>
+<li>Wklej go do <a href="/">walidatora numeru KSeF</a>.</li>
+<li>Upewnij się, że ma 35 znaków, a część techniczna i suma kontrolna zawierają tylko znaki 0–9 oraz A–F.</li>
+<li>Przy większej liczbie faktur użyj <a href="/sprawdz-wiele-numerow-ksef/">sprawdzania wielu numerów</a>.</li>
+<li>Gotowy opis przelewu wygeneruje <a href="/">generator tytułu przelewu</a>, a przy płatności za kilka faktur pomoże <a href="/identyfikator-zbiorczy-ksef/">identyfikator zbiorczy</a>.</li>
+</ol>
+<h2 id="zbieznosc">Podobne numery to nie powtórzenie</h2>
+<p>Przy większej liczbie faktur od jednego kontrahenta numery będą do siebie podobne: mają ten sam NIP, a często także tę samą datę przyjęcia. Różnią się częścią techniczną i sumą kontrolną. Dlatego przy przepisywaniu łatwo zamienić jeden numer na drugi, zwłaszcza gdy wygląda niemal identycznie. Jeśli porównujesz dwa numery, zestaw je znak pod znakiem i zwróć uwagę na ostatnie cztery znaki części technicznej oraz na sumę. Dobrą praktyką jest też płatność jednym przelewem z jednym numerem, a nie kilkoma w jednym polu, chyba że używasz identyfikatora zbiorczego. Zasady jego użycia opisuje artykuł <a href="/blog/jak-wygenerowac-identyfikator-zbiorczy-ksef/">jak wygenerować identyfikator zbiorczy KSeF</a>. Nasz walidator nie wskaże, który z dwóch poprawnych numerów jest właściwy dla danej płatności, ponieważ nie zna Twoich faktur; to sprawdzisz w dokumencie źródłowym.</p>
+<h2 id="zrodla-info">Źródła i stan prawny</h2>
+<p>Opis numeru pochodzi z dokumentacji CIRFMF dla KSeF 2.0 oraz ze strony MF o numerze KSeF i zbiorczym identyfikatorze. Treść ma charakter informacyjny i nie stanowi doradztwa podatkowego. Sprawdź aktualne wymagania w oficjalnych źródłach.</p>
+<h2 id="podsumowanie">Podsumowanie</h2>
+<p>Numer KSeF nadaje system, ma 35 znaków i jest globalnie unikalny, więc jednoznacznie wskazuje fakturę. Unikalność zapewnia część techniczna przydzielana przez system, a suma CRC-8 pomaga wykryć literówki. Zapis sprawdzisz w <a href="/">walidatorze numeru KSeF</a>, a listę numerów w narzędziu do <a href="/sprawdz-wiele-numerow-ksef/">sprawdzania wielu numerów</a>.</p>
+""",
+    faq=[
+        ("Czy dwa podobne numery KSeF to powtórzenie?", "Według dokumentacji MF numer jest globalnie unikalny i jednoznacznie identyfikuje fakturę w systemie. Podobne numery tego samego sprzedawcy różnią się częścią techniczną i sumą kontrolną."),
+        ("Kto zapewnia unikalność numeru KSeF?", "System KSeF, który nadaje numer. Sprzedawca ani nabywca nie wybierają części technicznej numeru."),
+        ("Czy unikalny numer oznacza, że faktura na pewno istnieje?", "Nie. Poprawny zapis oznacza zgodność z formatem i sumą kontrolną. Istnienie faktury potwierdzisz w systemie, a nie w walidatorze."),
+        ("Czy faktura korygująca ma ten sam numer KSeF co korygowana?", "Nie. Korekta jest osobną fakturą i ma własny numer KSeF, a numer korygowanej faktury podaje się w jej treści."),
+    ],
+    sources=[DOC_NUM, MF_NUM, MF_AP],
+)
+
+CAL_POSTS = CAL_POSTS + [C37]

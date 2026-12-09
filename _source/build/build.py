@@ -173,6 +173,13 @@ common.ARTICLE_MAP[_NIP] = [_K34] + [x for x in common.ARTICLE_MAP.get(_NIP, [])
 common.ARTICLE_MAP[_K33] = [_K34] + [x for x in common.ARTICLE_MAP.get(_K33, []) if x != _K34][:2]
 common.ARTICLE_MAP["/"] = [_K34] + [x for x in common.ARTICLE_MAP.get("/", []) if x != _K34][:2]
 
+# 2026-12-09: post #37
+_K37 = _B["czy-numer-ksef-jest-unikalny"]
+_NF = _B["czy-numer-ksef-to-numer-faktury"]
+common.ARTICLE_MAP[_K37] = [_NF, _K34, _K33]
+common.ARTICLE_MAP[_NF] = [_K37] + [x for x in common.ARTICLE_MAP.get(_NF, []) if x != _K37][:2]
+common.ARTICLE_MAP[_K34] = [_K37] + [x for x in common.ARTICLE_MAP.get(_K34, []) if x != _K37][:2]
+
 # 2026-11-28: post #35
 _K35 = _B["kto-nadaje-numer-ksef"]
 _DZ = _B["z-czego-sklada-sie-numer-ksef"]
