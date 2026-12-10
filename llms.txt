@@ -54,6 +54,7 @@
 - [Kto nadaje numer KSeF i kiedy powstaje](https://numerksef.dpdns.org/blog/kto-nadaje-numer-ksef/): Numer KSeF nadaje system, nie sprzedawca ani program księgowy. Sprawdź, co jest w numerze, skąd kupujący go bierze i dlaczego data to data przyjęcia faktury.
 - [Mała litera lub O zamiast 0 w numerze KSeF – błąd?](https://numerksef.dpdns.org/blog/mala-litera-o-zamiast-zera-numer-ksef/): Numer KSeF ma część techniczną w zapisie szesnastkowym: cyfry 0–9 i wielkie litery A–F. Sprawdź, co zrobić z małymi literami oraz literą O zamiast zera.
 - [Czy numer KSeF jest unikalny? Czy może się powtórzyć](https://numerksef.dpdns.org/blog/czy-numer-ksef-jest-unikalny/): Numer KSeF jest nadawany przez system i jest globalnie unikalny: ma 35 znaków i jednoznacznie wskazuje fakturę. Zobacz, z czego wynika ta unikalność.
+- [Identyfikator zbiorczy KSeF – limity i zasady](https://numerksef.dpdns.org/blog/identyfikator-zbiorczy-ksef-limity-i-zasady/): Ile faktur obejmie identyfikator zbiorczy KSeF, czy mogą być różni nabywcy i sprzedawcy oraz kto go generuje. Zasady i limity według MF, z przykładami.
 
 ## Serwis
 

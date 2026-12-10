@@ -46,3 +46,4 @@ Wspólne zasady treści: źródło MF na końcu, „stan prawny na …”, brak 
 | 35 ✅ 2026-11-28 | kto-nadaje-numer-ksef | Kto nadaje numer KSeF i kiedy powstaje | numer ksef kto nadaje | / |
 | 36 ✅ 2026-12-08 | mala-litera-o-zamiast-zera-numer-ksef | Mała litera lub O zamiast 0 w numerze KSeF – błąd? | numer ksef wielkie litery o zamiast 0 | / |
 | 37 ✅ 2026-12-09 | czy-numer-ksef-jest-unikalny | Czy numer KSeF jest unikalny? Czy może się powtórzyć | czy numer ksef jest unikalny | / |
+| 38 ✅ 2026-12-10 | identyfikator-zbiorczy-ksef-limity-i-zasady | Identyfikator zbiorczy KSeF – limity i zasady | identyfikator zbiorczy ksef limit | /identyfikator-zbiorczy-ksef/ |

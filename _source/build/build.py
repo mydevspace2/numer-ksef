@@ -180,6 +180,14 @@ common.ARTICLE_MAP[_K37] = [_NF, _K34, _K33]
 common.ARTICLE_MAP[_NF] = [_K37] + [x for x in common.ARTICLE_MAP.get(_NF, []) if x != _K37][:2]
 common.ARTICLE_MAP[_K34] = [_K37] + [x for x in common.ARTICLE_MAP.get(_K34, []) if x != _K37][:2]
 
+# 2026-12-10: post #38
+_K38 = _B["identyfikator-zbiorczy-ksef-limity-i-zasady"]
+_IZ = _B["identyfikator-zbiorczy-ksef-co-to-jest"]
+_GEN = _B["jak-wygenerowac-identyfikator-zbiorczy-ksef"]
+common.ARTICLE_MAP[_K38] = [_IZ, _GEN, _K37]
+common.ARTICLE_MAP[_IZ] = [_K38] + [x for x in common.ARTICLE_MAP.get(_IZ, []) if x != _K38][:2]
+common.ARTICLE_MAP[_GEN] = [_K38] + [x for x in common.ARTICLE_MAP.get(_GEN, []) if x != _K38][:2]
+
 # 2026-11-28: post #35
 _K35 = _B["kto-nadaje-numer-ksef"]
 _DZ = _B["z-czego-sklada-sie-numer-ksef"]

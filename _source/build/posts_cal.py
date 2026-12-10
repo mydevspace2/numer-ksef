@@ -2867,3 +2867,65 @@ C37 = dict(
 )
 
 CAL_POSTS = CAL_POSTS + [C37]
+
+C38 = dict(
+    slug="identyfikator-zbiorczy-ksef-limity-i-zasady",
+    title="Identyfikator zbiorczy KSeF – limity i zasady",
+    desc="Ile faktur obejmie identyfikator zbiorczy KSeF, czy mogą być różni nabywcy i sprzedawcy oraz kto go generuje. Zasady i limity według MF, z przykładami.",
+    h1="Identyfikator zbiorczy KSeF – limity i zasady użycia",
+    intro="Płacisz za kilka faktur jednym przelewem? Sprawdź, jakie limity i zasady identyfikatora zbiorczego podaje Ministerstwo Finansów.",
+    lead_tool=("/identyfikator-zbiorczy-ksef/", "sprawdzanie identyfikatora zbiorczego"),
+    date=("2026-12-10", "10 grudnia 2026"),
+    content="""
+<h2 id="odpowiedz">Krótka odpowiedź</h2>
+<p>Według strony MF identyfikator zbiorczy obejmuje co najmniej dwie faktury ustrukturyzowane tego samego sprzedawcy, a jeden identyfikator może zawierać maksymalnie 500 numerów KSeF. Zapis identyfikatora sprawdzisz w narzędziu do <a href="/identyfikator-zbiorczy-ksef/">sprawdzania identyfikatora zbiorczego</a>.</p>
+<h2 id="limity">Limity w skrócie</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Zasada</th><th scope="col">Co podaje MF</th></tr></thead>
+<tbody>
+<tr><td>Minimalna liczba faktur</td><td>co najmniej dwie faktury ustrukturyzowane</td></tr>
+<tr><td>Sprzedawca na fakturach</td><td>zawsze ten sam (Podmiot1)</td></tr>
+<tr><td>Nabywcy na fakturach</td><td>mogą być różni (Podmiot2)</td></tr>
+<tr><td>Maksimum numerów w jednym identyfikatorze</td><td>500 (limit może być zwiększony na indywidualny, uzasadniony wniosek)</td></tr>
+<tr><td>Maksimum w Aplikacji Podatnika KSeF</td><td>50 numerów KSeF</td></tr>
+<tr><td>Jedna faktura w wielu identyfikatorach</td><td>tak, maksymalnie w 132 w ramach jednego kontekstu</td></tr>
+<tr><td>Długość identyfikatora</td><td>35 znaków</td></tr>
+</tbody></table></div>
+<p>Wartości pochodzą ze strony MF o numerze KSeF i identyfikatorze zbiorczym (modyfikacja 10.11.2026). Przed wdrożeniem w firmie sprawdź ją jeszcze raz, bo MF aktualizuje te zasady.</p>
+<h2 id="jeden-sprzedawca">Dlaczego jeden sprzedawca</h2>
+<p>Identyfikator można wygenerować dla e-faktur, w których sprzedawca zawsze jest ten sam. Jeśli płacisz trzem dostawcom, potrzebujesz więc trzech przelewów i oddzielnego identyfikatora dla każdego z nich. Różni nabywcy na fakturach jednego sprzedawcy są dopuszczeni, co ma znaczenie np. dla płatności dokonywanej przez podmiot trzeci. Więcej o samym pojęciu w artykule <a href="/blog/identyfikator-zbiorczy-ksef-co-to-jest/">identyfikator zbiorczy KSeF – co to jest</a>.</p>
+<h2 id="kto-generuje">Kto generuje identyfikator</h2>
+<p>MF wskazuje, że identyfikator może wygenerować wystawca, odbiorca faktur albo podmiot trzeci związany z fakturą. Potrzebne jest uprawnienie do wystawiania faktur, do ich przeglądania lub do obsługi identyfikatorów zbiorczych. Strona MF zaznacza w przypisie, że uprawnienia wynikają z projektu rozporządzenia, którego proces legislacyjny trwa. Generowanie jest możliwe w programach finansowo-księgowych połączonych z API KSeF, a także ma być dostępne w Aplikacji Podatnika KSeF. Krok po kroku opisujemy to w artykule <a href="/blog/jak-wygenerowac-identyfikator-zbiorczy-ksef/">jak wygenerować identyfikator zbiorczy KSeF</a>.</p>
+<h2 id="przyklad">Przykład podziału płatności</h2>
+<p>Załóżmy, że w grudniu masz u jednego dostawcy 120 faktur do opłacenia, a pracujesz w Aplikacji Podatnika. Skoro w aplikacji jeden identyfikator obejmie maksymalnie 50 numerów, potrzebujesz co najmniej trzech identyfikatorów (50 + 50 + 20). To prosty rachunek według limitu z MF. Zamiast tego możesz też użyć programu połączonego z API, gdzie limit wynosi 500.</p>
+<h2 id="kilka-zamiast">Kilka numerów zamiast identyfikatora</h2>
+<p>MF podaje, że przy płatności za więcej niż jedną fakturę można podać identyfikator zbiorczy albo kilka numerów KSeF lub kilka identyfikatorów, z uwzględnieniem ograniczeń technicznych pola tytułu płatności. O tym, czy zapłacić pojedynczo, czy zbiorczo, decyduje podatnik. Przy dwóch fakturach często prościej wpisać dwa numery, o ile mieszczą się w tytule. Gotowy opis przygotujesz w <a href="/">generatorze tytułu przelewu</a>.</p>
+<h2 id="mpp">Przelew w podzielonej płatności</h2>
+<p>Zgodnie z MF w płatnościach MPP od 1 stycznia 2027 r. w komunikacie przelewu podaje się numer KSeF faktury, a przy płatności za kilka wybranych faktur zamiast okresu wpisuje się identyfikator zbiorczy generowany przez KSeF. Format komunikatu opisujemy w artykule <a href="/blog/komunikat-przelewu-mpp-wzor/">komunikat przelewu MPP – wzór</a>, a szczegóły w <a href="/przelew-mpp-numer-ksef/">narzędziu do przelewu MPP</a>.</p>
+<h2 id="kiedy-obowiazek">Od kiedy i kogo dotyczy obowiązek</h2>
+<p>Według MF od 1 stycznia 2027 r. nabywca będący podatnikiem czynnym, który płaci za faktury ustrukturyzowane innemu podatnikowi VAT czynnemu przelewem lub innym instrumentem z tytułem transferu, ma podawać numer KSeF lub identyfikator zbiorczy. Obowiązek dotyczy też wystawcy faktury przy poleceniu zapłaty oraz podatników innych niż nabywca, którzy płacą za faktury wystawione na rzecz tego nabywcy. Numeru nie trzeba wykazywać, gdy faktury wystawiono w trybie awaryjnym albo w trybie offline i nie zostały wprowadzone do systemu w związku z ogłoszoną awarią.</p>
+<h2 id="plan-platnosci">Jak ułożyć płatności w praktyce</h2>
+<ol class="steps">
+<li>Pogrupuj faktury do zapłaty według sprzedawcy, bo jeden identyfikator obejmuje faktury jednego sprzedawcy.</li>
+<li>Policz faktury w grupie. Jeśli są dwie lub trzy, rozważ podanie samych numerów KSeF w tytule przelewu.</li>
+<li>Przy większej liczbie faktur wygeneruj identyfikator w programie połączonym z API lub w Aplikacji Podatnika, pamiętając o limicie 50 numerów w aplikacji.</li>
+<li>Zapisz identyfikator obok listy opłaconych faktur, aby łatwo uzgodnić wyciąg bankowy, jak w artykule <a href="/blog/uzgadnianie-wyciagu-bankowego-numery-ksef/">uzgadnianie wyciągu z numerami KSeF</a>.</li>
+<li>Przy płatności częściowej wskaż przy generowaniu kwotę płatności za fakturę, jeśli system o to prosi.</li>
+</ol>
+<h2 id="dekodowanie">Dekodowanie i wyszukiwanie</h2>
+<p>KSeF pozwala rozkodować identyfikator, czyli sprawdzić, jakie numery faktur obejmuje, oraz sprawdzić, w jakich identyfikatorach występuje dany numer. Przy generowaniu można dodatkowo wskazać kwotę płatności za fakturę, kod waluty i opis faktur (do 512 znaków), co MF uznaje za przydatne przy płatnościach częściowych. Nasz walidator działa lokalnie w przeglądarce i nie dekoduje listy faktur, bo nie łączy się z KSeF.</p>
+<h2 id="zrodla-info">Źródła i stan prawny</h2>
+<p>Stan na 10 grudnia 2026 według strony MF „Numer KSeF i zbiorczy identyfikator”. Treść ma charakter informacyjny i nie stanowi doradztwa podatkowego. Sprawdź aktualne wymagania w oficjalnych źródłach.</p>
+<h2 id="podsumowanie">Podsumowanie</h2>
+<p>Identyfikator zbiorczy obejmuje co najmniej dwie faktury jednego sprzedawcy, do 500 numerów (50 w Aplikacji Podatnika). Zapis sprawdzisz w narzędziu do <a href="/identyfikator-zbiorczy-ksef/">sprawdzania identyfikatora zbiorczego</a>, a listę zwykłych numerów w <a href="/sprawdz-wiele-numerow-ksef/">sprawdzaniu wielu numerów</a>.</p>
+""",
+    faq=[
+        ("Ile faktur obejmie jeden identyfikator zbiorczy KSeF?", "Według MF maksymalnie 500 numerów KSeF, a w Aplikacji Podatnika KSeF 50. Limit może być zwiększony na indywidualny, uzasadniony wniosek."),
+        ("Czy identyfikator może obejmować faktury od różnych sprzedawców?", "Nie. Sprzedawca (Podmiot1) na fakturach objętych identyfikatorem jest zawsze ten sam. Nabywcy mogą być różni."),
+        ("Czy jedna faktura może być w kilku identyfikatorach?", "Tak, według MF maksymalnie w 132 identyfikatorach w ramach jednego kontekstu."),
+        ("Czy muszę używać identyfikatora zbiorczego?", "Nie. Przy płatności za kilka faktur można podać kilka numerów KSeF lub kilka identyfikatorów, z uwzględnieniem ograniczeń pola tytułu płatności."),
+    ],
+    sources=[MF_NUM, MF_AP],
+)
+
+CAL_POSTS = CAL_POSTS + [C38]
